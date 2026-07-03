@@ -20,7 +20,7 @@ export const competitiveProfiles: CompetitiveProfile[] = [
     {
         platform: "LeetCode",
         username: "piyushlokhande07",
-        rating: "1870",
+        rating: "1874",
         description: "700+ problems solved",
         url: "https://leetcode.com/u/piyushlokhande07/",
         icon: SiLeetcode,

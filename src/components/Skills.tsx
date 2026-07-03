@@ -83,7 +83,7 @@ export default function Skills() {
                         viewport={{ once: true }}
                         className="rounded-2xl border border-slate-800 bg-slate-900/50 p-6 transition-all duration-300 hover:border-sky-400 hover:shadow-lg hover:shadow-sky-500/10"
                     >
-                        <h3 className="mb-5 text-lg font-semibold text-sky-400">
+                        <h3 className="mb-5 text-lg font-semibold text-white">
                             {category.title}
                         </h3>
 
