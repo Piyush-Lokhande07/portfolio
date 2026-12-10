@@ -15,6 +15,20 @@ const icons: Record<string, ReactNode> = {
   Resume: <HiOutlineDocumentArrowDown size={18} />,
 };
 
+const HIGHLIGHTED_PHRASES = new Set(["NIT Raipur", "ICPC Regionalist"]);
+
+function renderTagline(text: string) {
+  return text.split(/(NIT Raipur|ICPC Regionalist)/g).map((part, index) =>
+    HIGHLIGHTED_PHRASES.has(part) ? (
+      <span key={index} className="font-semibold text-[var(--accent)]">
+        {part}
+      </span>
+    ) : (
+      part
+    )
+  );
+}
+
 export default function Hero() {
   return (
     <Section
@@ -45,7 +59,7 @@ export default function Hero() {
         </h2>
 
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg sm:leading-8">
-          {profile.tagline}
+          {renderTagline(profile.tagline)}
         </p>
 
         <div className="mt-6 inline-flex items-center gap-1.5 text-sm text-[var(--text-muted)] sm:text-base">
