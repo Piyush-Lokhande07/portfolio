@@ -40,25 +40,20 @@ export default function Hero() {
           {profile.name}
         </h1>
 
-        <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-base sm:text-lg">
-          <h2 className="font-medium text-[var(--text-secondary)]">
-            Full Stack Developer
-          </h2>
-          <span
-            className="hidden h-4 w-px bg-[var(--border-strong)] sm:inline-block"
-            aria-hidden="true"
-          />
-          <div className="inline-flex items-center gap-1.5 text-sm text-[var(--text-muted)] sm:text-base">
-            <HiMapPin size={16} className="shrink-0 text-[var(--accent)]" />
-            <span>Maharashtra, India</span>
-          </div>
-        </div>
+        <h2 className="mt-4 text-base font-medium text-[var(--text-secondary)] sm:text-lg">
+          {profile.role}
+        </h2>
 
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg sm:leading-8">
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg sm:leading-8">
           {profile.tagline}
         </p>
 
-        <div className="mt-8 flex flex-wrap items-center gap-3">
+        <div className="mt-6 inline-flex items-center gap-1.5 text-sm text-[var(--text-muted)] sm:text-base">
+          <HiMapPin size={16} className="shrink-0 text-[var(--accent)]" />
+          <span>Maharashtra, India</span>
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center gap-3">
           {profile.socials.map((social) => {
             const isResume = social.name === "Resume";
             return (

@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 
 const navItems = [
   { label: "Education", href: "#education" },
-  { label: "Competitive", href: "#competitive-programming" },
+  { label: "Coding", href: "#competitive-programming" },
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
 ];

@@ -3,10 +3,10 @@ import { Profile } from "@/types";
 export const profile: Profile = {
     name: "Piyush Lokhande",
 
-    role: "Software Engineer",
+    role: "Software Engineering | Backend & Distributed Systems",
 
     tagline:
-        "Computer Science undergraduate at NIT Raipur specializing in distributed systems, concurrent backend architectures, and full-stack applications.",
+        "Computer Science undergraduate at NIT Raipur and ICPC Regionalist, with a strong foundation in data structures and algorithms and a focus on building scalable backend systems.",
 
     socials: [
         {
