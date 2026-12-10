@@ -4,83 +4,84 @@ import Section from "@/components/Section";
 import { profile } from "@/data/profile";
 import { motion } from "framer-motion";
 import { ReactNode } from "react";
-
-import { FaGithub, FaLinkedin, FaMapMarkerAlt } from "react-icons/fa";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { HiMapPin, HiOutlineDocumentArrowDown } from "react-icons/hi2";
 import { MdEmail } from "react-icons/md";
-import { HiMapPin } from "react-icons/hi2";
-import { HiOutlineDocumentArrowDown } from "react-icons/hi2";
 
 const icons: Record<string, ReactNode> = {
-    GitHub: <FaGithub size={24} />,
-    LinkedIn: <FaLinkedin size={24} />,
-    Email: <MdEmail size={24} />,
-    Resume: <HiOutlineDocumentArrowDown size={20} />,
+  GitHub: <FaGithub size={18} />,
+  LinkedIn: <FaLinkedin size={18} />,
+  Email: <MdEmail size={18} />,
+  Resume: <HiOutlineDocumentArrowDown size={18} />,
 };
 
 export default function Hero() {
-    return (
-        <Section
-            id="home"
-            contentWidth="max-w-5xl"
-            className="min-h-screen flex items-center"
-        >
-            <motion.div
-                initial={{ opacity: 0, y: 35 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7 }}
-                className="max-w-3xl"
-            >
-                <p className="text-lg font-medium text-sky-400">
-                    Hello, I'm
-                </p>
+  return (
+    <Section
+      id="home"
+      contentWidth="max-w-5xl"
+      className="pt-12 pb-16 sm:pt-18 sm:pb-20 md:pt-22 md:pb-24"
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className="max-w-3xl"
+      >
+        <p className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-border)] bg-[var(--accent-subtle)] px-3 py-1 font-mono text-xs font-medium tracking-wider text-[var(--accent)] uppercase">
+          <span
+            className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
+            aria-hidden="true"
+          />
+          Hello, I&apos;m
+        </p>
 
-                <h1 className="mt-2 text-6xl font-extrabold tracking-tight text-white md:text-8xl">
-                    {profile.name}
-                </h1>
+        <h1 className="mt-5 text-4xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-5xl md:text-6xl">
+          {profile.name}
+        </h1>
 
-                <h2 className="mt-5 text-2xl font-semibold text-slate-300 md:text-3xl">
-                    Full Stack Developer
-                </h2>
+        <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-base sm:text-lg">
+          <h2 className="font-medium text-[var(--text-secondary)]">
+            Full Stack Developer
+          </h2>
+          <span
+            className="hidden h-4 w-px bg-[var(--border-strong)] sm:inline-block"
+            aria-hidden="true"
+          />
+          <div className="inline-flex items-center gap-1.5 text-sm text-[var(--text-muted)] sm:text-base">
+            <HiMapPin size={16} className="shrink-0 text-[var(--accent)]" />
+            <span>Maharashtra, India</span>
+          </div>
+        </div>
 
-                <div className="mt-3 flex items-center gap-2 text-slate-400">
-                    <HiMapPin size={18} className="text-sky-400" />
-                    <span>Maharashtra, India</span>
-                </div>
+        <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg sm:leading-8">
+          {profile.tagline}
+        </p>
 
-                <p className="mt-8 max-w-2xl text-lg leading-8 text-slate-400">
-                    {profile.tagline}
-                </p>
-
-                <div className="mt-10 flex items-center gap-5">
-                    {profile.socials.map((social) => (
-                        <a
-                            key={social.name}
-                            href={social.href}
-                            target={social.name !== "Email" ? "_blank" : undefined}
-                            rel="noopener noreferrer"
-                            aria-label={social.name}
-                            className="transition-all duration-300 hover:-translate-y-1"
-                        >
-                            {social.name === "Resume" ? (
-                                <span className="flex items-center gap-2 rounded-lg border border-slate-700 px-5 py-2 text-slate-300 transition hover:border-sky-400 hover:bg-slate-900 hover:text-white">
-                                    {icons[social.name]}
-                                    Resume
-                                </span>
-                            ) : (
-                                <span className="text-slate-400 transition hover:text-sky-400">
-                                    {icons[social.name]}
-                                </span>
-                            )}
-                        </a>
-                    ))}
-                </div>
-
-                <div className="mt-20 flex justify-start">
-                    <span className="animate-bounce text-3xl text-slate-600">
-                        ↓
-                    </span>
-                </div>
-            </motion.div>
-        </Section>
-    );
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          {profile.socials.map((social) => {
+            const isResume = social.name === "Resume";
+            return (
+              <a
+                key={social.name}
+                href={social.href}
+                target={social.name !== "Email" ? "_blank" : undefined}
+                rel={social.name !== "Email" ? "noopener noreferrer" : undefined}
+                aria-label={social.name}
+                title={social.name}
+                className={
+                  isResume
+                    ? "inline-flex h-10 items-center gap-2 rounded-lg border border-indigo-400/25 bg-[var(--accent-button)] px-4.5 text-sm font-medium text-[var(--accent-button-fg)] shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_4px_12px_-2px_rgba(79,70,229,0.34)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--accent-button-hover)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_8px_18px_-3px_rgba(79,70,229,0.42)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                    : "inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-border)] hover:bg-[var(--accent-subtle)] hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                }
+              >
+                {icons[social.name]}
+                {isResume && <span>Resume</span>}
+              </a>
+            );
+          })}
+        </div>
+      </motion.div>
+    </Section>
+  );
 }

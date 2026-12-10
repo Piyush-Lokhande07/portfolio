@@ -14,7 +14,7 @@ export const projects: Project[] = [
             "sync/atomic",
         ],
         github: "https://github.com/Piyush-Lokhande07/gatekeeper-go",
-        image: "https://opengraph.githubassets.com/1/Piyush-Lokhande07/gatekeeper-go",
+        image: "/projects/gatekeeper-go.png",
     },
     {
         title: "Distributed Job Queue System",
@@ -29,7 +29,7 @@ export const projects: Project[] = [
             "net/http",
         ],
         github: "https://github.com/Piyush-Lokhande07/distributed-job-queue",
-        image: "https://opengraph.githubassets.com/1/Piyush-Lokhande07/distributed-job-queue",
+        image: "/projects/distributed-job-queue.png",
     },
     {
         title: "BP Guardian",
@@ -45,7 +45,7 @@ export const projects: Project[] = [
         ],
         github: "https://github.com/Piyush-Lokhande07/BP_Guardian",
         live: "https://bp-guardian-frontend.onrender.com/",
-        image: "https://opengraph.githubassets.com/1/Piyush-Lokhande07/BP_Guardian",
+        image: "/projects/bp-guardian.png",
     },
     {
         title: "Smart Parking System",
@@ -62,6 +62,6 @@ export const projects: Project[] = [
             "Razorpay",
         ],
         github: "https://github.com/Piyush-Lokhande07/smart-parking-system",
-        image: "https://opengraph.githubassets.com/1/Piyush-Lokhande07/smart-parking-system",
+        image: "/projects/smart-parking-system.png",
       },
 ];
